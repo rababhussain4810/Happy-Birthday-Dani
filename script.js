@@ -1,45 +1,61 @@
 (() => {
   const memories = window.scrapbookMemories || [];
-  const groupIds = ["spread-one", "spread-two", "spread-three", "spread-four"];
-  const positions = ["photo-pos-1", "photo-pos-2", "photo-pos-3", "photo-pos-4", "photo-pos-5"];
-  const colours = ["photo-cobalt", "photo-red", "photo-sky", "photo-yellow", "photo-navy"];
-  const tapes = ["tape-red", "tape-yellow", "tape-blue", "tape-white"];
-
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  const spreadIds = ["spread-one", "spread-two", "spread-three", "spread-four"];
+  const tapeTypes = ["tape-washi-rose", "tape-washi-cream", "tape-washi-blue", "tape-washi-burgundy"];
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  }[ch]));
+  }[c]));
 
   memories.slice(0, 20).forEach((memory, index) => {
-    const group = document.getElementById(groupIds[Math.floor(index / 5)]);
-    if (!group) return;
+    const spread = document.getElementById(spreadIds[Math.floor(index / 5)]);
+    if (!spread) return;
+
     const card = document.createElement("button");
     card.type = "button";
-    card.className = `memory-card ${positions[index % 5]} ${colours[index % 5]}`;
+    card.className = `memory-card memory-${(index % 5) + 1} memory-global-${index + 1}`;
+    card.dataset.memoryIndex = String(index);
     card.setAttribute("aria-label", `Open memory ${index + 1}: ${memory.caption || "A little memory"}`);
+
+    const placeholder = `<div class="memory-placeholder placeholder-tone-${(index % 5) + 1}">
+      <span class="placeholder-index">${String(index + 1).padStart(2, "0")}</span>
+      <span class="placeholder-label">PHOTOGRAPH<br>TO BE ADDED</span>
+      <span class="placeholder-mark">✳</span>
+    </div>`;
+
     const image = memory.image
-      ? `<img src="${esc(memory.image)}" alt="${esc(memory.caption)}" loading="lazy">`
-      : `<div class="memory-placeholder"><span>${String(index + 1).padStart(2, "0")}</span><b>YOUR PHOTO<br>GOES HERE</b><i>✳</i></div>`;
-    card.innerHTML = `<span class="memory-tape ${tapes[index % 4]}"></span><span class="memory-image">${image}</span><span class="memory-caption">${esc(memory.caption || "A little memory")}</span><span class="memory-date">${esc(memory.date || "DATE / PLACE")}</span><span class="memory-hand">${index % 3 === 0 ? "keep this one" : index % 3 === 1 ? "a favourite ♡" : "remember this?"}</span>`;
+      ? `<img src="${esc(memory.image)}" alt="${esc(memory.caption || "A memory")}" loading="lazy">`
+      : placeholder;
+
+    card.innerHTML = `
+      <span class="memory-tape ${tapeTypes[index % tapeTypes.length]}"></span>
+      <span class="memory-print">
+        <span class="memory-image">${image}</span>
+        <span class="memory-caption">${esc(memory.caption || "A little memory")}</span>
+        <span class="memory-date">${esc(memory.date || "DATE / PLACE")}</span>
+      </span>
+      <span class="memory-hand">${index % 4 === 0 ? "keep this one" : index % 4 === 1 ? "remember this?" : index % 4 === 2 ? "a favourite ♡" : "for the archive"}</span>
+      <span class="memory-corner-mark">✳</span>`;
     card.addEventListener("click", () => openMemory(index));
-    group.appendChild(card);
+    spread.appendChild(card);
   });
 
   const overlay = document.getElementById("memory-lightbox");
-  if (!overlay) return;
+  if (!overlay || !memories.length) return;
   const photo = document.getElementById("lightbox-photo");
   const caption = document.getElementById("lightbox-caption");
   const note = document.getElementById("lightbox-note");
   const date = document.getElementById("lightbox-date");
   const count = document.getElementById("lightbox-count");
-  let active = 0, previousFocus = null;
+  let active = 0;
+  let previousFocus = null;
 
   function openMemory(index) {
     active = (index + memories.length) % memories.length;
     const item = memories[active];
     previousFocus = document.activeElement;
     photo.innerHTML = item.image
-      ? `<img src="${esc(item.image)}" alt="${esc(item.caption)}">`
-      : `<div class="lightbox-placeholder"><span>${String(active + 1).padStart(2, "0")}</span><b>YOUR PHOTO<br>GOES HERE</b></div>`;
+      ? `<img src="${esc(item.image)}" alt="${esc(item.caption || "A memory")}">`
+      : `<div class="lightbox-placeholder"><span>${String(active + 1).padStart(2, "0")}</span><b>YOUR PHOTO GOES HERE</b></div>`;
     caption.textContent = item.caption || "A little memory";
     note.textContent = item.note || "";
     date.textContent = item.date || "FILED UNDER: US";
