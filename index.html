@@ -1,123 +1,117 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080F20">
-  <title>For Daniyal</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f20">
+  <title>Happy Birthday, Daniyal</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #080F20;
-      color: #F4EFE5;
-      font-family: Georgia, serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 40px 20px;
-    }
-
-    .letter {
-      width: 100%;
-      max-width: 680px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      color: #b68a8b;
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 7vw, 62px);
-      font-weight: normal;
-      margin: 0 0 18px;
-    }
-
-    .subtitle {
-      color: #c9c1b7;
-      font-size: 16px;
-      font-style: italic;
-      margin-bottom: 45px;
-    }
-
-    .paper {
-      background: #F4EFE5;
-      color: #25232a;
-      text-align: left;
-      padding: clamp(28px, 7vw, 58px);
-      box-shadow: 0 15px 50px rgba(0,0,0,.25);
-      line-height: 1.9;
-      font-size: 17px;
-    }
-
-    .paper .greeting {
-      color: #581C2B;
-      font-size: 25px;
-      margin-top: 0;
-    }
-
-    .message {
-      white-space: pre-line;
-      min-height: 180px;
-    }
-
-    .signature {
-      margin-top: 35px;
-      color: #581C2B;
-      font-style: italic;
-      font-size: 22px;
-    }
-
-    .back {
-      display: inline-block;
-      margin-top: 35px;
-      color: #F4EFE5;
-      text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border-bottom: 1px solid #8b5260;
-      padding-bottom: 7px;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <main class="letter">
-    <div class="eyebrow">A little something for you</div>
+  <div class="paper-noise" aria-hidden="true"></div>
 
-    <h1>For Daniyal.</h1>
+  <header class="site-header birthday-header">
+    <a class="wordmark" href="index.html">
+      A BIRTHDAY EDITION <span>✳</span>
+    </a>
+    <span class="header-stamp">MADE FOR DANIYAL</span>
+  </header>
 
-    <div class="subtitle">A letter, just for you.</div>
+  <main>
+    <section class="birthday-hero">
+      <div class="birthday-kicker">A DAY THAT DESERVES ITS OWN PAGE</div>
 
-    <section class="paper">
-      <p class="greeting">Dear Daniyal,</p>
+      <div class="birthday-layout">
+        <div class="birthday-copy">
+          <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
 
-      <div class="message">
-        Your letter goes here.
+          <h1>
+            Happy<br>
+            Birthday,<br>
+            <em>Daniyal.</em>
+          </h1>
 
-        Take your time writing this. This space is yours to fill with everything you want to tell him.
+          <p class="birthday-subtitle">
+            A little something, just for you.
+          </p>
+
+          <p class="birthday-instruction">
+            There's a letter waiting inside.
+          </p>
+        </div>
+
+        <a class="envelope-link" href="letter.html" aria-label="Open your birthday letter">
+          <span class="envelope-note">
+            open when<br>you have a minute
+          </span>
+
+          <span class="envelope" aria-hidden="true">
+            <span class="envelope-back"></span>
+            <span class="envelope-letter">
+              <span>For Daniyal</span>
+              <i>with love,</i>
+            </span>
+            <span class="envelope-front"></span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-seal">D</span>
+          </span>
+
+          <span class="envelope-caption">
+            A LETTER FOR YOU <span>↗</span>
+          </span>
+        </a>
       </div>
 
-      <div class="signature">
-        With love,
+      <div class="birthday-bottom">
+        <span>ONE MORE YEAR OF YOU</span>
+        <span>OPEN THE ENVELOPE WHENEVER YOU'RE READY</span>
       </div>
     </section>
 
-    <a class="back" href="index.html">← Back to the beginning</a>
+    <section class="home-index section-wrap">
+      <div class="section-heading">
+        <p class="eyebrow">A FEW MORE THINGS TO OPEN</p>
+        <h2>For the days <em>after.</em></h2>
+      </div>
+
+      <div class="index-grid">
+        <a class="index-card index-blue" href="scrapbook.html">
+          <span class="index-number">01 / THE PHOTO ALBUM</span>
+          <h3>The scrapbook</h3>
+          <p>Camera roll classics, questionable poses, and moments worth keeping.</p>
+          <span class="index-arrow">OPEN PAGE ↗</span>
+          <i class="index-tape"></i>
+        </a>
+
+        <a class="index-card index-red" href="map.html">
+          <span class="index-number">02 / PLACES & DETOURS</span>
+          <h3>Our map</h3>
+          <p>A tiny record of places we've been and places still on the list.</p>
+          <span class="index-arrow">FIND US ↗</span>
+          <i class="index-tape"></i>
+        </a>
+
+        <a class="index-card index-yellow" href="soundtrack.html">
+          <span class="index-number">03 / SIDE A & SIDE B</span>
+          <h3>The soundtrack</h3>
+          <p>Songs that remind me of you, us, or a very specific moment.</p>
+          <span class="index-arrow">PRESS PLAY ↗</span>
+          <i class="index-tape"></i>
+        </a>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <span>A LITTLE SOMETHING FOR YOU</span>
+    <span>HAPPY BIRTHDAY, DANIYAL · WITH LOVE</span>
+  </footer>
 </body>
 </html>
