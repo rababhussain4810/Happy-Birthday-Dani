@@ -1,93 +1,83 @@
 
 const songs = [
   {
-    title: "Duniya Kisie Ke Pyar Mein",
+    title: "Dunya Kisi Ke Pyar Mein",
     artist: "Mehdi Hassan",
     spotify: "4pK9BbGyxDtHiXun2LTnhw",
-    cover: "",
     photo: "",
-    caption: "A little memory goes here.",
+    caption: "A little moment worth keeping.",
     note: "I'll tell you why this song reminds me of us here."
   },
   {
     title: "Anmol",
     artist: "Ahsan Javed, Usamasutra",
     spotify: "6N9711bYuiBu38AWDMRzBf",
-    cover: "",
     photo: "",
-    caption: "A little memory goes here.",
+    caption: "A little moment worth keeping.",
     note: "A little note about this song will go here."
   },
   {
     title: "O Yaara",
     artist: "Abdul Hannan, Kaavish",
     spotify: "2lp1Tsn8H6mq0bzXgOeLHY",
-    cover: "",
     photo: "",
-    caption: "A little memory goes here.",
+    caption: "A little moment worth keeping.",
     note: "A little note about this song will go here."
   },
   {
     title: "Man I Need",
     artist: "Olivia Dean",
     spotify: "1qbmS6ep2hbBRaEZFpn7BX",
-    cover: "",
     photo: "",
-    caption: "A little memory goes here.",
+    caption: "A little moment worth keeping.",
     note: "A little note about this song will go here."
   },
   {
     title: "Longing",
     artist: "Nusrat Fateh Ali Khan, Michael Brook",
     spotify: "2IVTadJg1X3ZjlHI5dLh9r",
-    cover: "",
     photo: "",
-    caption: "A little memory goes here.",
+    caption: "A little moment worth keeping.",
     note: "A little note about this song will go here."
   },
   {
     title: "Wo Koun Thi",
     artist: "Vital Signs",
     spotify: "0NS8u0BRQBxVM4A66VZnvq",
-    cover: "",
     photo: "",
-    caption: "A little memory goes here.",
+    caption: "A little moment worth keeping.",
     note: "A little note about this song will go here."
   },
   {
     title: "Song Seven",
     artist: "Artist to be added",
     spotify: "",
-    cover: "",
     photo: "",
-    caption: "A little memory goes here.",
+    caption: "A little moment worth keeping.",
     note: "A little note about this song will go here."
   },
   {
     title: "Song Eight",
     artist: "Artist to be added",
     spotify: "",
-    cover: "",
     photo: "",
-    caption: "A little memory goes here.",
+    caption: "A little moment worth keeping.",
     note: "A little note about this song will go here."
   },
   {
     title: "Song Nine",
     artist: "Artist to be added",
     spotify: "",
-    cover: "",
     photo: "",
-    caption: "A little memory goes here.",
+    caption: "A little moment worth keeping.",
     note: "A little note about this song will go here."
   },
   {
     title: "Song Ten",
     artist: "Artist to be added",
     spotify: "",
-    cover: "",
     photo: "",
-    caption: "A little memory goes here.",
+    caption: "A little moment worth keeping.",
     note: "A little note about this song will go here."
   }
 ];
@@ -99,81 +89,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const backdrop = document.getElementById("note-backdrop");
 
   if (!trackList || !overlay || !closeButton || !backdrop) {
-    console.error("Soundtrack page elements are missing.");
+    console.error("A required soundtrack element is missing.");
     return;
-  }
-
-  let spotifyAPI = null;
-  let activeController = null;
-  let activeTrack = null;
-  let pendingTrack = null;
-  let apiRequested = false;
-
-  function loadSpotifyAPI() {
-    if (apiRequested) return;
-    apiRequested = true;
-
-    window.onSpotifyIframeApiReady = API => {
-      spotifyAPI = API;
-
-      if (pendingTrack !== null) {
-        createSpotifyPlayer(pendingTrack);
-      }
-    };
-
-    const script = document.createElement("script");
-    script.src = "https://open.spotify.com/embed/iframe-api/v1";
-    script.async = true;
-    document.body.appendChild(script);
-  }
-
-  function createSpotifyPlayer(index) {
-    const song = songs[index];
-    const playerElement = document.getElementById(`spotify-player-${index}`);
-
-    if (!spotifyAPI || !playerElement || !song.spotify) return;
-
-    if (activeController) {
-      activeController.destroy();
-      activeController = null;
-    }
-
-    playerElement.innerHTML = "";
-    playerElement.classList.remove("player-loading");
-
-    const options = {
-      width: "100%",
-      height: "152",
-      uri: `spotify:track:${song.spotify}`
-    };
-
-    spotifyAPI.createController(playerElement, options, controller => {
-      activeController = controller;
-      activeTrack = index;
-
-      controller.addListener("playback_started", () => {
-        setVinylPlaying(index, true);
-      });
-
-      controller.addListener("playback_update", event => {
-        setVinylPlaying(index, !event.data.isPaused);
-      });
-    });
-
-    pendingTrack = null;
-  }
-
-  function setVinylPlaying(index, isPlaying) {
-    const item = document.querySelector(`[data-track="${index}"]`);
-    if (!item) return;
-
-    item.classList.toggle("is-playing", isPlaying);
-  }
-
-  function stopAllVinyls() {
-    document.querySelectorAll(".music-track").forEach(track => {
-      track.classList.remove("is-playing");
-    });
   }
 
   function renderTracks() {
@@ -186,14 +103,13 @@ document.addEventListener("DOMContentLoaded", () => {
       item.className = "music-track";
       item.dataset.track = index;
 
-      const coverHTML = song.cover
-        ? `<img src="${song.cover}" alt="${song.title} album artwork">`
-        : `<span class="cover-placeholder">♪</span>`;
-
       item.innerHTML = `
-        <button class="track-trigger" type="button"
-          aria-expanded="false" aria-controls="track-details-${index}">
-
+        <button
+          class="track-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="track-details-${index}"
+        >
           <span class="track-number">${number}</span>
 
           <span class="record-wrap">
@@ -204,11 +120,8 @@ document.addEventListener("DOMContentLoaded", () => {
           </span>
 
           <span class="track-identity">
-            <span class="cover-art">${coverHTML}</span>
-            <span class="track-copy">
-              <span class="track-title">${song.title}</span>
-              <span class="track-artist">${song.artist}</span>
-            </span>
+            <span class="track-title">${song.title}</span>
+            <span class="track-artist">${song.artist}</span>
           </span>
 
           <span class="track-side-note">SIDE A · ${number}</span>
@@ -230,27 +143,38 @@ document.addEventListener("DOMContentLoaded", () => {
                       </div>`
                 }
               </div>
+
               <p class="photo-caption">${song.caption}</p>
             </div>
 
             <div class="track-player-area">
-              <p class="detail-eyebrow">NOW PLAYING · TRACK ${number}</p>
+              <p class="detail-eyebrow">
+                NOW PLAYING · TRACK ${number}
+              </p>
+
               <h3>${song.title}</h3>
               <p class="detail-artist">${song.artist}</p>
 
               ${
                 song.spotify
-                  ? `<div class="spotify-player player-loading"
-                      id="spotify-player-${index}">
-                      Loading Spotify player...
-                    </div>`
+                  ? `<iframe
+                      class="spotify-player"
+                      src="https://open.spotify.com/embed/track/${song.spotify}?utm_source=generator&theme=0"
+                      width="100%"
+                      height="152"
+                      frameborder="0"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      loading="lazy"
+                      title="Spotify player for ${song.title}">
+                    </iframe>`
                   : `<div class="spotify-placeholder">
                       Spotify link coming soon.
                     </div>`
               }
 
               <button class="why-song-button" type="button">
-                <span>✎</span> OPEN THIS MEMORY
+                <span>✎</span>
+                OPEN THIS MEMORY
                 <span class="button-arrow">↗</span>
               </button>
             </div>
@@ -265,14 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const details = item.querySelector(".track-details");
 
       trigger.addEventListener("click", () => {
-        const wasOpen = !details.hidden;
-
-        if (activeController) {
-          activeController.destroy();
-          activeController = null;
-        }
-
-        stopAllVinyls();
+        const alreadyOpen = !details.hidden;
 
         document.querySelectorAll(".music-track").forEach(track => {
           track.classList.remove("is-open");
@@ -281,22 +198,10 @@ document.addEventListener("DOMContentLoaded", () => {
             .setAttribute("aria-expanded", "false");
         });
 
-        if (!wasOpen) {
+        if (!alreadyOpen) {
           details.hidden = false;
           item.classList.add("is-open");
           trigger.setAttribute("aria-expanded", "true");
-
-          if (song.spotify) {
-            pendingTrack = index;
-            loadSpotifyAPI();
-
-            if (spotifyAPI) {
-              createSpotifyPlayer(index);
-            }
-          }
-        } else {
-          pendingTrack = null;
-          activeTrack = null;
         }
       });
 
@@ -308,7 +213,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function openMemory(index) {
     const song = songs[index];
-    const photoContent = document.getElementById("memory-photo-content");
 
     document.getElementById("note-number").textContent =
       `TRACK ${String(index + 1).padStart(2, "0")}`;
@@ -316,11 +220,19 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("note-title").textContent = song.title;
     document.getElementById("note-artist").textContent = song.artist;
     document.getElementById("note-text").textContent = song.note;
-    document.getElementById("memory-photo-caption").textContent = song.caption;
+
+    document.getElementById("memory-photo-caption").textContent =
+      song.caption;
+
+    const photoContent =
+      document.getElementById("memory-photo-content");
 
     if (song.photo) {
-      photoContent.innerHTML =
-        `<img src="${song.photo}" alt="Memory for ${song.title}">`;
+      photoContent.innerHTML = "";
+      const image = document.createElement("img");
+      image.src = song.photo;
+      image.alt = `Memory for ${song.title}`;
+      photoContent.appendChild(image);
     } else {
       photoContent.innerHTML = `
         <span class="photo-placeholder-mark">✳</span>
@@ -344,7 +256,9 @@ document.addEventListener("DOMContentLoaded", () => {
   backdrop.addEventListener("click", closeMemory);
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeMemory();
+    if (event.key === "Escape") {
+      closeMemory();
+    }
   });
 
   renderTracks();
