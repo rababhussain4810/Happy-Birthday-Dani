@@ -760,3 +760,145 @@ body.note-is-open {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================
+   SOUNDTRACK COLOUR & TYPOGRAPHY REFINEMENT
+========================================= */
+
+/* Make the light listening-room background intentional */
+body.soundtrack-page {
+  background: #f1ebdf !important;
+  color: #241722 !important;
+}
+
+/* Track rows */
+.soundtrack-page .music-track {
+  background: #f1ebdf;
+  border-bottom: 1px solid rgba(100, 35, 51, 0.19);
+  border-left: 3px solid transparent;
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.soundtrack-page .music-track:nth-child(even) {
+  background: #eee5dc;
+}
+
+.soundtrack-page .music-track:hover,
+.soundtrack-page .music-track.is-open {
+  background: #e8d9d5;
+  border-left-color: #642333;
+}
+
+/* Make song titles impossible to miss */
+.soundtrack-page .track-identity {
+  display: flex !important;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.soundtrack-page .track-title {
+  display: block !important;
+  visibility: visible !important;
+  color: #351724 !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(19px, 2vw, 25px) !important;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.4px;
+}
+
+.soundtrack-page .track-artist {
+  display: block !important;
+  color: #77656a !important;
+  font-size: 12px !important;
+  letter-spacing: .4px;
+}
+
+/* Burgundy track numbering and labels */
+.soundtrack-page .track-number {
+  color: #873e50 !important;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.soundtrack-page .track-side-note {
+  color: #784451 !important;
+}
+
+.soundtrack-page .track-open-icon {
+  color: #873e50 !important;
+  font-size: 27px;
+}
+
+/* More distinctive vinyl labels */
+.soundtrack-page .vinyl-label {
+  background: #74283c !important;
+  border: 2px solid #bd8b91 !important;
+  box-shadow: 0 0 0 2px rgba(116, 40, 60, .15);
+}
+
+/* Opened track detail panel */
+.soundtrack-page .track-details {
+  background: #e9ddd6;
+  border-top: 1px solid rgba(100, 35, 51, .2);
+}
+
+.soundtrack-page .track-detail-inner {
+  border-top: 1px dashed rgba(100, 35, 51, .3);
+}
+
+.soundtrack-page .detail-eyebrow {
+  color: #873e50 !important;
+}
+
+.soundtrack-page .track-player-area h3 {
+  color: #351724 !important;
+}
+
+.soundtrack-page .detail-artist {
+  color: #77656a !important;
+}
+
+.soundtrack-page .why-song-button {
+  color: #642333 !important;
+  border: 1px solid #873e50 !important;
+  background: rgba(100, 35, 51, .06);
+}
+
+.soundtrack-page .why-song-button:hover {
+  color: #f3eee4 !important;
+  background: #642333 !important;
+}
+
+.soundtrack-page .why-song-button:hover span {
+  color: #f3eee4 !important;
+}
+
+/* Footer and small details */
+.soundtrack-page .section-heading,
+.soundtrack-page .list-bottom {
+  color: #754653 !important;
+  border-color: rgba(100, 35, 51, .24);
+}
+
+.soundtrack-page .list-bottom {
+  border-top: 1px solid rgba(100, 35, 51, .24);
+}
+
+/* Keep the vinyl record itself dark */
+.soundtrack-page .vinyl-record {
+  box-shadow: 2px 6px 14px rgba(45, 20, 28, .28);
+}
+
+/* Mobile adjustments */
+@media (max-width: 760px) {
+  .soundtrack-page .track-title {
+    font-size: 18px !important;
+  }
+
+  .soundtrack-page .track-artist {
+    font-size: 11px !important;
+  }
+}
+
