@@ -5,15 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080f20">
-  <title>Our Little Soundtrack — An Archive of Us</title>
+  <title>Our Little Soundtrack | An Archive of Us</title>
+
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="soundtrack.css">
 </head>
 
 <body class="soundtrack-page">
 
+  <!-- NAVIGATION -->
   <header class="soundtrack-header">
-    <a class="archive-logo" href="index.html">
+    <a href="index.html" class="archive-logo">
       AN ARCHIVE <span>OF US</span>
     </a>
 
@@ -23,72 +25,168 @@
       <a href="soundtrack.html" class="active">SOUNDTRACK</a>
     </nav>
 
-    <a class="back-home" href="index.html">BACK HOME ↗</a>
+    <a href="index.html" class="back-home">
+      BACK HOME ↗
+    </a>
   </header>
 
+
+  <!-- MAIN SOUNDTRACK PAGE -->
   <main class="soundtrack-main">
 
     <section class="music-intro">
+
       <div class="intro-copy">
-        <p class="eyebrow">A COLLECTION OF LITTLE THINGS · NO. 04</p>
-        <h1>Our little <em>soundtrack.</em></h1>
+        <p class="eyebrow">
+          A COLLECTION OF LITTLE THINGS · NO. 04
+        </p>
+
+        <h1>
+          Our little <em>soundtrack.</em>
+        </h1>
+
         <p class="intro-description">
           Some songs just end up meaning a little more.
           These are a few of mine.
         </p>
       </div>
 
-      <div class="vinyl-stamp" aria-label="Side A, 10 tracks">
+      <div class="vinyl-stamp">
         <span>SIDE A</span>
         <small>10 TRACKS</small>
       </div>
+
     </section>
 
+
+    <!-- LISTENING ROOM -->
     <section class="listening-room">
+
       <div class="section-heading">
         <span>THE LISTENING ROOM</span>
         <span>SELECT A TRACK TO OPEN</span>
       </div>
 
-      <div id="track-list" class="track-list"></div>
+      <!-- SONGS ARE ADDED BY soundtrack.js -->
+      <div id="track-list"></div>
 
       <div class="list-bottom">
         <span>PERSONAL ARCHIVE</span>
         <span>MADE FOR YOU, ALWAYS.</span>
       </div>
+
     </section>
 
   </main>
 
+
+  <!-- PHOTO + NOTE MEMORY POPUP -->
+  <div
+    class="note-overlay"
+    id="memory-note-overlay"
+    aria-hidden="true"
+  >
+
+    <div
+      class="note-backdrop"
+      id="note-backdrop"
+    ></div>
+
+    <div class="note-stage memory-spread">
+
+      <button
+        class="note-close"
+        id="close-note"
+        type="button"
+        aria-label="Close memory"
+      >
+        ×
+      </button>
+
+      <div class="memory-fabric">
+
+        <!-- PHOTOGRAPH -->
+        <div class="memory-photo-side">
+
+          <div class="memory-photo-frame">
+
+            <div
+              id="memory-photo-content"
+              class="memory-photo-content"
+            >
+              <span class="photo-placeholder-mark">✳</span>
+              <span>OUR MEMORY GOES HERE</span>
+              <small>A photograph to be added</small>
+            </div>
+
+          </div>
+
+          <p
+            id="memory-photo-caption"
+            class="memory-photo-caption"
+          >
+            A little moment worth keeping.
+          </p>
+
+        </div>
+
+
+        <!-- PERSONAL NOTE -->
+        <article class="memory-note">
+
+          <div class="note-pin"></div>
+
+          <p class="note-kicker">
+            A LITTLE NOTE FOR YOU
+          </p>
+
+          <p
+            class="note-track-number"
+            id="note-number"
+          >
+            TRACK 01
+          </p>
+
+          <h2 id="note-title">
+            Song title
+          </h2>
+
+          <p
+            class="note-artist"
+            id="note-artist"
+          ></p>
+
+          <div class="note-rule"></div>
+
+          <p
+            class="note-message"
+            id="note-text"
+          >
+            A little space for the things I want to tell you about this song.
+          </p>
+
+          <p class="note-signoff">
+            — always, me
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
   <footer class="soundtrack-footer">
     <span>AN ARCHIVE OF US</span>
     <span>END OF SIDE A</span>
   </footer>
 
-  <!-- Interactive handwritten note -->
-  <div class="note-overlay" id="memory-note-overlay" aria-hidden="true">
-    <div class="note-backdrop" id="note-backdrop"></div>
 
-    <div class="note-stage">
-      <button class="note-close" id="close-note" aria-label="Close note">×</button>
-
-      <div class="note-fabric">
-        <article class="memory-note">
-          <div class="note-pin"></div>
-          <p class="note-kicker">A LITTLE NOTE FOR YOU</p>
-          <p class="note-track-number" id="note-number">TRACK 01</p>
-          <h2 id="note-title">Dunya Kisi Ke Pyar Mein</h2>
-          <p class="note-artist" id="note-artist"></p>
-          <div class="note-rule"></div>
-          <p class="note-message" id="note-text">
-            A little space for the things I want to tell you about this song.
-          </p>
-          <p class="note-signoff">— always, me</p>
-        </article>
-      </div>
-    </div>
-  </div>
-
+  <!-- SOUNDTRACK FUNCTIONALITY -->
   <script src="soundtrack.js"></script>
+
 </body>
 </html>
