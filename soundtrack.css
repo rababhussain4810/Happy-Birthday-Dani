@@ -761,137 +761,187 @@ body.note-is-open {
   }
 }
 
+
 /* =========================================
-   SOUNDTRACK COLOUR & TYPOGRAPHY REFINEMENT
+   SOUNDTRACK — NAVY + BURGUNDY REFINEMENT
 ========================================= */
 
-/* Make the light listening-room background intentional */
 body.soundtrack-page {
-  background: #f1ebdf !important;
-  color: #241722 !important;
+  background: #080f20 !important;
+  color: #f3eee4 !important;
+}
+
+/* Header */
+.soundtrack-page .soundtrack-header {
+  background: #080f20;
+  border-bottom: 1px solid rgba(243,238,228,.16);
+}
+
+.soundtrack-page .archive-logo {
+  color: #f3eee4;
+}
+
+.soundtrack-page .archive-nav a,
+.soundtrack-page .back-home {
+  color: #b8b2b3;
+}
+
+.soundtrack-page .archive-nav a.active {
+  color: #f3eee4;
+  border-color: #a96778;
+}
+
+.soundtrack-page .back-home:hover {
+  border-color: #a96778;
+}
+
+/* Main heading */
+.soundtrack-page .music-intro h1 {
+  color: #f3eee4;
+}
+
+.soundtrack-page .music-intro h1 em {
+  color: #bd8490;
+}
+
+.soundtrack-page .intro-description {
+  color: #b8b7bd;
+}
+
+.soundtrack-page .eyebrow {
+  color: #bd8490;
+}
+
+.soundtrack-page .vinyl-stamp {
+  border-color: #a96778;
+  color: #bd8490;
+}
+
+/* Listening room */
+.soundtrack-page .listening-room {
+  border-color: rgba(243,238,228,.18);
+}
+
+.soundtrack-page .section-heading,
+.soundtrack-page .list-bottom {
+  color: #bd9299;
+  border-color: rgba(243,238,228,.18);
 }
 
 /* Track rows */
 .soundtrack-page .music-track {
-  background: #f1ebdf;
-  border-bottom: 1px solid rgba(100, 35, 51, 0.19);
+  background: #0b1528 !important;
+  border-bottom: 1px solid rgba(189,132,144,.25);
   border-left: 3px solid transparent;
   transition: background .25s ease, border-color .25s ease;
 }
 
 .soundtrack-page .music-track:nth-child(even) {
-  background: #eee5dc;
+  background: #101c31 !important;
 }
 
 .soundtrack-page .music-track:hover,
 .soundtrack-page .music-track.is-open {
-  background: #e8d9d5;
-  border-left-color: #642333;
+  background: #172238 !important;
+  border-left-color: #93475c;
 }
 
-/* Make song titles impossible to miss */
-.soundtrack-page .track-identity {
-  display: flex !important;
-  flex-direction: column;
-  gap: 8px;
-}
-
+/* Song title and artist */
 .soundtrack-page .track-title {
   display: block !important;
   visibility: visible !important;
-  color: #351724 !important;
+  color: #f3eee4 !important;
   font-family: Georgia, "Times New Roman", serif !important;
   font-size: clamp(19px, 2vw, 25px) !important;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
-  letter-spacing: -.4px;
 }
 
 .soundtrack-page .track-artist {
-  display: block !important;
-  color: #77656a !important;
+  color: #b8a5a8 !important;
   font-size: 12px !important;
-  letter-spacing: .4px;
 }
 
-/* Burgundy track numbering and labels */
-.soundtrack-page .track-number {
-  color: #873e50 !important;
-  font-family: Georgia, serif;
-  font-size: 15px;
-  font-weight: bold;
+.soundtrack-page .track-number,
+.soundtrack-page .track-open-icon {
+  color: #bd8490 !important;
 }
 
 .soundtrack-page .track-side-note {
-  color: #784451 !important;
+  color: #a98b92 !important;
 }
 
-.soundtrack-page .track-open-icon {
-  color: #873e50 !important;
-  font-size: 27px;
+/* Vinyl records */
+.soundtrack-page .vinyl-record {
+  box-shadow: 2px 6px 16px rgba(0,0,0,.5);
 }
 
-/* More distinctive vinyl labels */
 .soundtrack-page .vinyl-label {
   background: #74283c !important;
-  border: 2px solid #bd8b91 !important;
-  box-shadow: 0 0 0 2px rgba(116, 40, 60, .15);
+  border: 2px solid #bd8490 !important;
+  box-shadow: 0 0 0 2px rgba(116,40,60,.2);
 }
 
-/* Opened track detail panel */
+/* Expanded song section */
 .soundtrack-page .track-details {
-  background: #e9ddd6;
-  border-top: 1px solid rgba(100, 35, 51, .2);
+  background: #111d32 !important;
+  border-top: 1px solid rgba(189,132,144,.3);
 }
 
 .soundtrack-page .track-detail-inner {
-  border-top: 1px dashed rgba(100, 35, 51, .3);
-}
-
-.soundtrack-page .detail-eyebrow {
-  color: #873e50 !important;
+  border-top: 1px dashed rgba(189,132,144,.35);
 }
 
 .soundtrack-page .track-player-area h3 {
-  color: #351724 !important;
+  color: #f3eee4 !important;
+}
+
+.soundtrack-page .detail-eyebrow {
+  color: #bd8490 !important;
 }
 
 .soundtrack-page .detail-artist {
-  color: #77656a !important;
+  color: #b8a5a8 !important;
+}
+
+.soundtrack-page .photo-caption {
+  color: #c5b3b0;
+}
+
+/* Photo placeholder */
+.soundtrack-page .photo-print {
+  background: #eee4d2;
 }
 
 .soundtrack-page .why-song-button {
-  color: #642333 !important;
-  border: 1px solid #873e50 !important;
-  background: rgba(100, 35, 51, .06);
+  color: #e9dce0 !important;
+  background: rgba(116,40,60,.2);
+  border: 1px solid #a96778 !important;
 }
 
 .soundtrack-page .why-song-button:hover {
-  color: #f3eee4 !important;
-  background: #642333 !important;
+  background: #74283c !important;
+  color: #fff !important;
 }
 
-.soundtrack-page .why-song-button:hover span {
-  color: #f3eee4 !important;
+/* Footer */
+.soundtrack-page .soundtrack-footer {
+  background: #080f20;
+  border-color: rgba(243,238,228,.16);
+  color: #a99da1;
 }
 
-/* Footer and small details */
-.soundtrack-page .section-heading,
-.soundtrack-page .list-bottom {
-  color: #754653 !important;
-  border-color: rgba(100, 35, 51, .24);
+/* Keep keyboard focus subtle instead of the bright blue outline */
+.soundtrack-page .track-trigger:focus {
+  outline: none;
 }
 
-.soundtrack-page .list-bottom {
-  border-top: 1px solid rgba(100, 35, 51, .24);
+.soundtrack-page .track-trigger:focus-visible {
+  outline: 1px solid #a96778;
+  outline-offset: -2px;
 }
 
-/* Keep the vinyl record itself dark */
-.soundtrack-page .vinyl-record {
-  box-shadow: 2px 6px 14px rgba(45, 20, 28, .28);
-}
-
-/* Mobile adjustments */
+/* Mobile */
 @media (max-width: 760px) {
   .soundtrack-page .track-title {
     font-size: 18px !important;
@@ -901,4 +951,3 @@ body.soundtrack-page {
     font-size: 11px !important;
   }
 }
-
