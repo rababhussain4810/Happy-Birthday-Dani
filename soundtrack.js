@@ -1,48 +1,48 @@
 
 const songs = [
   {
-    title: "Dunya Kisi Ke Pyar Mein",
-    artist: "Artist to be added",
+    title: "Duniya Kisie Ke Pyar Mein",
+    artist: "Mehdi Hassan",
     spotify: "4pK9BbGyxDtHiXun2LTnhw",
     caption: "A little memory goes here.",
     note: "I'll tell you why this song reminds me of us here.",
     photo: ""
   },
   {
-    title: "Song Two",
-    artist: "Artist to be added",
+    title: "Anmol",
+    artist: "Ahsan Javed, Usamasutra",
     spotify: "6N9711bYuiBu38AWDMRzBf",
     caption: "A little memory goes here.",
     note: "A little note about this song will go here.",
     photo: ""
   },
   {
-    title: "Song Three",
-    artist: "Artist to be added",
+    title: "O Yaara",
+    artist: "Abdul Hannan, Kaavish",
     spotify: "2lp1Tsn8H6mq0bzXgOeLHY",
     caption: "A little memory goes here.",
     note: "A little note about this song will go here.",
     photo: ""
   },
   {
-    title: "Song Four",
-    artist: "Artist to be added",
+    title: "Man I Need",
+    artist: "Olivia Dean",
     spotify: "1qbmS6ep2hbBRaEZFpn7BX",
     caption: "A little memory goes here.",
     note: "A little note about this song will go here.",
     photo: ""
   },
   {
-    title: "Song Five",
-    artist: "Artist to be added",
+    title: "Longing",
+    artist: "Nusrat Fateh Ali Khan, Michael Brook",
     spotify: "2IVTadJg1X3ZjlHI5dLh9r",
     caption: "A little memory goes here.",
     note: "A little note about this song will go here.",
     photo: ""
   },
   {
-    title: "Song Six",
-    artist: "Artist to be added",
+    title: "Wo Koun Thi",
+    artist: "Vital Signs",
     spotify: "0NS8u0BRQBxVM4A66VZnvq",
     caption: "A little memory goes here.",
     note: "A little note about this song will go here.",
@@ -88,12 +88,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeButton = document.getElementById("close-note");
   const backdrop = document.getElementById("note-backdrop");
 
-  if (!trackList) {
-    console.error("Soundtrack: #track-list was not found.");
+  if (!trackList || !overlay || !closeButton || !backdrop) {
+    console.error("Soundtrack page elements are missing.");
     return;
   }
-
-  let openTrack = null;
 
   function renderTracks() {
     trackList.innerHTML = "";
@@ -103,7 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const item = document.createElement("article");
       item.className = "music-track";
-      item.dataset.track = index;
 
       item.innerHTML = `
         <button class="track-trigger" type="button"
@@ -167,8 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>`
               }
 
-              <button class="why-song-button" type="button"
-                data-note="${index}">
+              <button class="why-song-button" type="button">
                 <span>✎</span> WHY THIS SONG MATTERS
                 <span class="button-arrow">↗</span>
               </button>
@@ -184,21 +180,19 @@ document.addEventListener("DOMContentLoaded", () => {
       const details = item.querySelector(".track-details");
 
       trigger.addEventListener("click", () => {
-        const isAlreadyOpen = !details.hidden;
+        const wasOpen = !details.hidden;
 
         document.querySelectorAll(".music-track").forEach(track => {
           track.classList.remove("is-open");
           track.querySelector(".track-details").hidden = true;
-          track.querySelector(".track-trigger").setAttribute("aria-expanded", "false");
+          track.querySelector(".track-trigger")
+            .setAttribute("aria-expanded", "false");
         });
 
-        if (!isAlreadyOpen) {
+        if (!wasOpen) {
           details.hidden = false;
           item.classList.add("is-open");
           trigger.setAttribute("aria-expanded", "true");
-          openTrack = index;
-        } else {
-          openTrack = null;
         }
       });
 
