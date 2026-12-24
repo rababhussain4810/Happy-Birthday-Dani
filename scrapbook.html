@@ -4,19 +4,162 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080f20">
-
+  <meta name="theme-color" content="#080F20">
   <title>The Scrapbook — A Little Archive of Us</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="scrapbook.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080F20;
+      color: #F4EFE5;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .scrapbook-header {
+      padding: 24px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .scrapbook-brand {
+      color: #F4EFE5;
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+    }
+
+    .scrapbook-back {
+      color: #C9C1B7;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .scrapbook-main {
+      width: 90%;
+      max-width: 1200px;
+      margin: 35px auto 70px;
+    }
+
+    .scrapbook-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .scrapbook-eyebrow {
+      color: #B77A88;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .scrapbook-heading h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 5vw, 60px);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .scrapbook-heading p:last-child {
+      color: #A9A5A1;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .book-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .book {
+      width: 100%;
+      overflow: hidden;
+      background: #111B2D;
+      border-radius: 3px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.45);
+    }
+
+    .book-spread {
+      display: none;
+      width: 100%;
+    }
+
+    .book-spread.active {
+      display: block;
+    }
+
+    .spread-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .book-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 25px;
+    }
+
+    .book-button {
+      background: transparent;
+      border: 1px solid rgba(244, 239, 229, 0.3);
+      color: #F4EFE5;
+      padding: 10px 18px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .book-button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      color: #B9AEB0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 700px) {
+      .scrapbook-header {
+        padding: 18px 5%;
+      }
+
+      .scrapbook-main {
+        width: 94%;
+        margin-top: 25px;
+      }
+
+      .scrapbook-heading {
+        margin-bottom: 25px;
+      }
+
+      .book-controls {
+        gap: 16px;
+      }
+
+      .book-button {
+        padding: 9px 12px;
+      }
+    }
+  </style>
 </head>
 
-<body class="scrapbook-page">
+<body>
 
   <header class="scrapbook-header">
     <a href="index.html" class="scrapbook-brand">
@@ -33,41 +176,31 @@
     <div class="scrapbook-heading">
       <p class="scrapbook-eyebrow">A COLLECTION OF LITTLE THINGS</p>
       <h1>The Scrapbook</h1>
-      <p>
-        A few pages, a lot of memories.
-      </p>
+      <p>A few pages, a lot of memories.</p>
     </div>
 
-    <!-- THE BOOK -->
-
-    <section class="book-container" aria-label="Our scrapbook">
+    <section class="book-container">
 
       <div class="book">
 
-        <!-- FIRST SPREAD: BIRTHDAY -->
-
         <div class="book-spread active" id="spread-1">
           <img
-            src="birthday-first-spread.png"
+            src="https://raw.githubusercontent.com/rababhussain4810/Happy-Birthday-Dani/main/birthday-first-spread.png"
             alt="Happy Birthday Daniyal — the opening spread"
             class="spread-image"
           >
         </div>
 
-        <!-- FUTURE CANVA SPREADS GO HERE -->
-
       </div>
 
-      <nav class="book-controls" aria-label="Book navigation">
-        <button class="book-button" id="previous-page" disabled>
+      <nav class="book-controls">
+        <button class="book-button" disabled>
           ← Previous
         </button>
 
-        <span class="page-indicator" id="page-indicator">
-          01
-        </span>
+        <span class="page-indicator">01</span>
 
-        <button class="book-button" id="next-page" disabled>
+        <button class="book-button" disabled>
           Next →
         </button>
       </nav>
