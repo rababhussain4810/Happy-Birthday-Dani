@@ -1,305 +1,80 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080f20">
-  <title>The photo album — A Little Archive of Us</title>
+
+  <title>The Scrapbook — A Little Archive of Us</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Homemade+Apple&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="scrapbook.css">
 </head>
 
-<body class="home-page scrapbook-v2">
-  <div class="paper-grain" aria-hidden="true"></div>
+<body class="scrapbook-page">
 
-  <header class="topbar inner-top">
-    <a class="brand" href="index.html">the little archive <span>✳</span></a>
-    <a class="back-link" href="index.html">↖ Back to the archive</a>
+  <header class="scrapbook-header">
+    <a href="index.html" class="scrapbook-brand">
+      a little archive of us
+    </a>
+
+    <a href="index.html" class="scrapbook-back">
+      ← Back home
+    </a>
   </header>
 
-  <main>
-    <section class="scrapbook-intro">
-      <p class="eyebrow">VOLUME 01 <span>✳</span> THE PHOTO ALBUM</p>
-      <h1>Little things <em>worth keeping.</em></h1>
-      <p>Bits of our camera roll, bits of paper, and a few things I didn't want to forget.</p>
-      <span class="intro-hand">a very unofficial record of us</span>
-      <span class="intro-stamp" aria-hidden="true">EST.<br>US</span>
+  <main class="scrapbook-main">
+
+    <div class="scrapbook-heading">
+      <p class="scrapbook-eyebrow">A COLLECTION OF LITTLE THINGS</p>
+      <h1>The Scrapbook</h1>
+      <p>
+        A few pages, a lot of memories.
+      </p>
+    </div>
+
+    <!-- THE BOOK -->
+
+    <section class="book-container" aria-label="Our scrapbook">
+
+      <div class="book">
+
+        <!-- FIRST SPREAD: BIRTHDAY -->
+
+        <div class="book-spread active" id="spread-1">
+          <img
+            src="birthday-first-spread.png"
+            alt="Happy Birthday Daniyal — the opening spread"
+            class="spread-image"
+          >
+        </div>
+
+        <!-- FUTURE CANVA SPREADS GO HERE -->
+
+      </div>
+
+      <nav class="book-controls" aria-label="Book navigation">
+        <button class="book-button" id="previous-page" disabled>
+          ← Previous
+        </button>
+
+        <span class="page-indicator" id="page-indicator">
+          01
+        </span>
+
+        <button class="book-button" id="next-page" disabled>
+          Next →
+        </button>
+      </nav>
+
     </section>
 
-    <section class="scrapbook-book" aria-label="Twenty memories arranged in scrapbook pages">
-
-      <!-- SPREAD ONE -->
-      <section class="book-spread spread-one">
-        <div class="spread-heading">
-          <span>01 — THE BEGINNING</span>
-          <span>the first few pages</span>
-        </div>
-
-        <div class="margin-number">01</div>
-
-        <div class="scrap-note note-one">somewhere<br>it all started</div>
-
-        <div class="hand-circle circle-one" aria-hidden="true"></div>
-        <div class="hand-arrow arrow-one" aria-hidden="true">↘</div>
-
-        <div class="mini-heart heart-one" aria-hidden="true">♥</div>
-        <div class="mini-star star-one" aria-hidden="true">✳</div>
-
-        <div class="paper-ticket ticket-one" aria-hidden="true">
-          <small>ADMIT ONE</small>
-          <b>US</b>
-          <small>NO EXPIRY DATE</small>
-          <span class="ticket-perforation"></span>
-        </div>
-
-        <div class="photo-cluster" id="spread-one"></div>
-
-        <div class="torn-note torn-one">
-          <span class="note-label">A NOTE TO SELF</span>
-          keep this<br>one forever
-        </div>
-
-        <div class="little-postmark postmark-one" aria-hidden="true">
-          <span>POSTED WITH</span>
-          <b>LOVE</b>
-          <span>✳ ✳ ✳</span>
-        </div>
-
-        <div class="spread-footer">
-          <span>PAGE 01–02</span>
-          <span>✳</span>
-          <span>TO BE CONTINUED</span>
-        </div>
-      </section>
-
-      <!-- SPREAD TWO -->
-      <section class="book-spread spread-two">
-        <div class="spread-heading">
-          <span>02 — OUT AND ABOUT</span>
-          <span>places, plans & detours</span>
-        </div>
-
-        <div class="margin-number">02</div>
-
-        <div class="scrap-note note-two">proof that<br>we leave the house</div>
-
-        <div class="map-scrap" aria-label="Illustrated little travel map">
-          <div class="map-topline">
-            <span>OUR LITTLE ROUTE</span>
-            <span>✳</span>
-          </div>
-          <svg viewBox="0 0 230 155" role="img" aria-label="A hand-drawn map with a dotted route">
-            <path d="M8 31 C42 10 55 48 85 34 S135 12 155 40 S192 57 220 25" />
-            <path d="M12 105 C42 80 65 123 93 100 S140 82 164 111 S193 131 222 102" />
-            <path d="M38 5 C58 38 28 65 56 91 S80 124 68 150" />
-            <path d="M154 4 C132 35 170 61 147 85 S139 125 166 151" />
-            <path class="map-route" d="M28 116 C52 89 65 51 102 62 S149 115 183 42" />
-            <circle cx="28" cy="116" r="4"/>
-            <circle cx="102" cy="62" r="4"/>
-            <circle cx="183" cy="42" r="4"/>
-            <text x="8" y="133">START</text>
-            <text x="87" y="52">HERE</text>
-            <text x="166" y="29">THERE</text>
-          </svg>
-          <div class="map-caption">not quite sure where we were going</div>
-        </div>
-
-        <div class="camera-doodle" aria-hidden="true">
-          <div class="camera-flash"></div>
-          <div class="camera-top"></div>
-          <div class="camera-body">
-            <div class="camera-lens"><span></span></div>
-            <div class="camera-button"></div>
-            <div class="camera-mark">35mm</div>
-          </div>
-          <span class="camera-caption">one more picture</span>
-        </div>
-
-        <div class="paper-ticket ticket-two" aria-hidden="true">
-          <small>ADVENTURE PASS</small>
-          <b>ONE WAY</b>
-          <small>TAKE THE SCENIC ROUTE</small>
-        </div>
-
-        <div class="mini-stamp stamp-two" aria-hidden="true">
-          <span>COLLECTED</span>
-          <b>MEMORIES</b>
-          <span>NOT MILES</span>
-        </div>
-
-        <div class="photo-cluster" id="spread-two"></div>
-
-        <div class="torn-note torn-two">
-          <span class="note-label">FIELD NOTES</span>
-          would do it<br>all again
-        </div>
-
-        <div class="spread-footer">
-          <span>PAGE 03–04</span>
-          <span>✳</span>
-          <span>FILED UNDER: ADVENTURES</span>
-        </div>
-      </section>
-
-      <!-- SPREAD THREE -->
-      <section class="book-spread spread-three">
-        <div class="spread-heading">
-          <span>03 — THE IN-BETWEEN BITS</span>
-          <span>the ordinary, extraordinary stuff</span>
-        </div>
-
-        <div class="margin-number">03</div>
-
-        <div class="scrap-note note-three">the little things<br>are kind of the big things</div>
-
-        <div class="cola-can" aria-hidden="true">
-          <div class="cola-top"></div>
-          <div class="cola-label">
-            <span>DIET</span>
-            <b>COKE</b>
-          </div>
-          <div class="cola-bottom"></div>
-          <span class="cola-caption">a regular guest</span>
-        </div>
-
-        <div class="pizza-scrap" aria-hidden="true">
-          <svg viewBox="0 0 150 130">
-            <path d="M18 17 L132 22 L78 116 Z" fill="#d7ad69" stroke="#805b3c" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M24 23 L124 27 L78 106 Z" fill="#a84e3c" stroke="#f0d4a0" stroke-width="7" stroke-linejoin="round"/>
-            <circle cx="60" cy="49" r="8" fill="#a94d3c"/>
-            <circle cx="91" cy="54" r="8" fill="#a94d3c"/>
-            <circle cx="76" cy="81" r="8" fill="#a94d3c"/>
-            <path d="M49 35 l7 5 M101 39 l-6 6 M70 96 l8 -4" stroke="#64714f" stroke-width="4" stroke-linecap="round"/>
-          </svg>
-          <span>the usual order</span>
-        </div>
-
-        <div class="sequence-scrap" aria-hidden="true">
-          <div class="sequence-heading">GAME NIGHT</div>
-          <div class="sequence-cards">
-            <div class="sequence-card red-card">
-              <span>Q</span><b>♥</b>
-            </div>
-            <div class="sequence-card blue-card">
-              <span>J</span><b>♠</b>
-            </div>
-            <div class="sequence-card cream-card">
-              <span>10</span><b>♦</b>
-            </div>
-          </div>
-          <div class="sequence-caption">one more round?</div>
-        </div>
-
-        <div class="mini-star star-three" aria-hidden="true">✷</div>
-        <div class="mini-heart heart-three" aria-hidden="true">♡</div>
-
-        <div class="paper-ticket ticket-three" aria-hidden="true">
-          <small>CAMERA ROLL</small>
-          <b>FAVOURITES</b>
-          <small>EST. US</small>
-        </div>
-
-        <div class="photo-cluster" id="spread-three"></div>
-
-        <div class="torn-note torn-three">
-          <span class="note-label">NO EXPLANATION</span>
-          no context<br>needed
-        </div>
-
-        <div class="spread-footer">
-          <span>PAGE 05–06</span>
-          <span>✳</span>
-          <span>THE USUAL SUSPECTS</span>
-        </div>
-      </section>
-
-      <!-- SPREAD FOUR -->
-      <section class="book-spread spread-four">
-        <div class="spread-heading">
-          <span>04 — MORE WHERE THAT CAME FROM</span>
-          <span>still adding to this</span>
-        </div>
-
-        <div class="margin-number">04</div>
-
-        <div class="scrap-note note-four">and many more<br>to come...</div>
-
-        <div class="rain-note" aria-hidden="true">
-          <div class="rain-cloud">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="rain-drops">／ ／ ／ ／</div>
-          <p>rainy day<br>department</p>
-        </div>
-
-        <div class="pet-note pet-note-cat" aria-hidden="true">
-          <div class="pet-face cat-face">
-            <i></i><i></i><b></b>
-          </div>
-          <span>cat person<br>evidence</span>
-        </div>
-
-        <div class="pet-note pet-note-dog" aria-hidden="true">
-          <div class="pet-face dog-face">
-            <i></i><i></i><b></b>
-          </div>
-          <span>and dog<br>people too</span>
-        </div>
-
-        <div class="mini-stamp stamp-four" aria-hidden="true">
-          <span>KEPT FOR</span>
-          <b>ALWAYS</b>
-          <span>✳ 2026 ✳</span>
-        </div>
-
-        <div class="mini-heart heart-four" aria-hidden="true">♥</div>
-
-        <div class="photo-cluster" id="spread-four"></div>
-
-        <div class="torn-note torn-four">
-          <span class="note-label">NEXT CHAPTER</span>
-          next page<br>when we're ready
-        </div>
-
-        <div class="spread-footer">
-          <span>PAGE 07–08</span>
-          <span>✳</span>
-          <span>END OF VOLUME 01 (FOR NOW)</span>
-        </div>
-      </section>
-    </section>
-
-    <p class="scrapbook-endnote">THE ALBUM IS NEVER REALLY FINISHED <span>✳</span></p>
   </main>
 
-  <!-- PHOTO LIGHTBOX -->
-  <div class="memory-lightbox" id="memory-lightbox" aria-hidden="true">
-    <div class="lightbox-paper" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-      <button class="lightbox-close" type="button" aria-label="Close photograph">×</button>
-      <div class="lightbox-photo" id="lightbox-photo"></div>
-      <div class="lightbox-copy">
-        <p class="eyebrow">A LITTLE MEMORY · <span id="lightbox-date"></span></p>
-        <h2 id="lightbox-caption">One for the books</h2>
-        <p id="lightbox-note"></p>
-      </div>
-      <div class="lightbox-controls">
-        <button id="lightbox-prev" type="button">← PREVIOUS</button>
-        <span id="lightbox-count">01 / 20</span>
-        <button id="lightbox-next" type="button">NEXT →</button>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <a class="back-link" href="index.html">↖ BACK TO THE MAIN ARCHIVE</a>
-  </footer>
-
-  <script src="memories.js"></script>
-  <script src="scrapbook.js"></script>
 </body>
 </html>
