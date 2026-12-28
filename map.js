@@ -2,146 +2,49 @@
 /*
   ADDING A LOCATION LATER:
   Copy one location object, change its details and coordinates,
-  and add it inside the places array.
+  and add it inside the places array. Keep each id unique.
 */
 
 const places = [
   // LAHORE
-  {
-    id: "lums",
-    name: "LUMS",
-    region: "Lahore",
-    lat: 31.4697,
-    lng: 74.4112,
-    description: "A place with its own little world of memories.",
-    note: ""
-  },
-  {
-    id: "mad-italian",
-    name: "Mad Italian",
-    region: "Lahore",
-    lat: 31.5205,
-    lng: 74.3495,
-    description: "A little food stop in Lahore.",
-    note: ""
-  },
-  {
-    id: "h-block",
-    name: "H Block",
-    region: "Lahore",
-    lat: 31.4695,
-    lng: 74.3868,
-    description: "H Block Market, DHA Phase 1 area.",
-    note: ""
-  },
-  {
-    id: "liberty",
-    name: "Liberty Market",
-    region: "Lahore",
-    lat: 31.5118,
-    lng: 74.3436,
-    description: "Liberty Market, Gulberg.",
-    note: ""
-  },
-  {
-    id: "nca",
-    name: "NCA",
-    region: "Lahore",
-    lat: 31.5687,
-    lng: 74.3081,
-    description: "National College of Arts, Mall Road.",
-    note: ""
-  },
+  { id: "lums", name: "LUMS", region: "Lahore", lat: 31.4697, lng: 74.4112, description: "A place with its own little world of memories." },
+  { id: "mad-italian", name: "Mad Italian", region: "Lahore", lat: 31.5205, lng: 74.3495, description: "A little food stop in Lahore." },
+  { id: "h-block", name: "H Block", region: "Lahore", lat: 31.4695, lng: 74.3868, description: "H Block Market, DHA Phase 1 area." },
+  { id: "liberty", name: "Liberty Market", region: "Lahore", lat: 31.5118, lng: 74.3436, description: "Liberty Market, Gulberg." },
+  { id: "nca", name: "NCA", region: "Lahore", lat: 31.5687, lng: 74.3081, description: "National College of Arts, Mall Road." },
 
   // ISLAMABAD
-  {
-    id: "daman-e-koh",
-    name: "Daman-e-Koh",
-    region: "Islamabad",
-    lat: 33.7434,
-    lng: 73.0551,
-    description: "A viewpoint above Islamabad, in the Margalla Hills.",
-    note: ""
-  },
+  { id: "daman-e-koh", name: "Daman-e-Koh", region: "Islamabad", lat: 33.7434, lng: 73.0551, description: "A viewpoint above Islamabad, in the Margalla Hills." },
 
   // NORTHERN AREAS
-  {
-    id: "hunza",
-    name: "Hunza",
-    region: "North",
-    lat: 36.3167,
-    lng: 74.65,
-    description: "Karimabad, in the heart of the Hunza Valley.",
-    note: ""
-  },
-  {
-    id: "fairy-meadows",
-    name: "Fairy Meadows",
-    region: "North",
-    lat: 35.388,
-    lng: 74.596,
-    description: "The meadows beneath the mighty Nanga Parbat.",
-    note: ""
-  },
-  {
-    id: "sharan",
-    name: "Sharan Forest",
-    region: "North",
-    lat: 34.895,
-    lng: 73.628,
-    description: "A forest escape in the Kaghan region.",
-    note: ""
-  },
-  {
-    id: "shogran",
-    name: "Shogran",
-    region: "North",
-    lat: 34.628,
-    lng: 73.497,
-    description: "A mountain plateau in the Kaghan Valley.",
-    note: ""
-  },
-  {
-    id: "kumrat",
-    name: "Kumrat Valley",
-    region: "North",
-    lat: 35.536,
-    lng: 72.215,
-    description: "A valley of forests, rivers and mountains in Upper Dir.",
-    note: ""
-  },
+  { id: "hunza", name: "Hunza", region: "North", lat: 36.3167, lng: 74.65, description: "Karimabad, in the heart of the Hunza Valley." },
+  { id: "fairy-meadows", name: "Fairy Meadows", region: "North", lat: 35.388, lng: 74.596, description: "The meadows beneath the mighty Nanga Parbat." },
+  { id: "sharan", name: "Sharan Forest", region: "North", lat: 34.895, lng: 73.628, description: "A forest escape in the Kaghan region." },
+  { id: "shogran", name: "Shogran", region: "North", lat: 34.628, lng: 73.497, description: "A mountain plateau in the Kaghan Valley." },
+  { id: "kumrat", name: "Kumrat Valley", region: "North", lat: 35.536, lng: 72.215, description: "A valley of forests, rivers and mountains in Upper Dir." },
 
   // OTHER PLACES
-  {
-    id: "sialkot",
-    name: "Sialkot",
-    region: "Other",
-    lat: 32.4927,
-    lng: 74.531,
-    description: "A city in northeastern Punjab.",
-    note: ""
-  },
-  {
-    id: "kartarpur",
-    name: "Kartarpur",
-    region: "Other",
-    lat: 32.102,
-    lng: 75.012,
-    description: "Home to Gurdwara Darbar Sahib Kartarpur.",
-    note: ""
-  }
+  { id: "sialkot", name: "Sialkot", region: "Other", lat: 32.4927, lng: 74.531, description: "A city in northeastern Punjab." },
+  { id: "kartarpur", name: "Kartarpur", region: "Other", lat: 32.102, lng: 75.012, description: "Home to Gurdwara Darbar Sahib Kartarpur." }
 ];
+
+const supabase = window.archiveSupabase;
+const BUCKET = "archive-photos";
+const OWNER_ID = "bd15be4a-b540-4cb3-b5f9-7d8cbbc2124b";
 
 const map = L.map("memory-map", {
   zoomControl: true,
   scrollWheelZoom: true
 }).setView([34.2, 73.7], 6);
 
-// Light, detailed terrain map.
-L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-  maxZoom: 17,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, map style &copy; <a href="https://opentopomap.org">OpenTopoMap</a>'
-}).addTo(map);
+// Light, detailed map with roads, terrain, labels and water.
+L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+  {
+    maxZoom: 19,
+    attribution: "Tiles © Esri — Sources: Esri, Garmin, USGS, NOAA, OpenStreetMap contributors"
+  }
+).addTo(map);
 
 const markerLayer = L.layerGroup().addTo(map);
 const routeLayer = L.layerGroup().addTo(map);
@@ -150,33 +53,121 @@ let activePlace = null;
 let activeMarker = null;
 let currentFilter = "all";
 let travelAnimation = null;
+let currentUser = null;
 
 const discovered = JSON.parse(localStorage.getItem("archive-discovered") || "[]");
-const savedNotes = JSON.parse(localStorage.getItem("archive-place-notes") || "{}");
-const savedPhotos = JSON.parse(localStorage.getItem("archive-place-photos") || "{}");
-
 const pinMarkers = {};
+const $ = id => document.getElementById(id);
+
+function setOwnerInterface(user) {
+  currentUser = user && user.id === OWNER_ID ? user : null;
+  const isOwner = Boolean(currentUser);
+
+  document.querySelectorAll(".owner-only").forEach(el => {
+    el.hidden = !isOwner;
+  });
+
+  $("owner-access").hidden = isOwner;
+  $("owner-signout").hidden = !isOwner;
+
+  $("owner-status").textContent = isOwner
+    ? "OWNER MODE · YOU CAN EDIT THIS ARCHIVE"
+    : "THE MEMORIES ARE OPEN TO EVERYONE";
+
+  if (activePlace) {
+    renderPhotos(activePlace);
+    loadPlaceNote(activePlace);
+  }
+}
+
+async function refreshSession() {
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error) console.error("Could not check sign-in status:", error);
+
+  setOwnerInterface(data?.session?.user || null);
+}
+
+$("owner-access").addEventListener("click", () => {
+  $("owner-login").hidden = !$("owner-login").hidden;
+
+  if (!$("owner-login").hidden) {
+    $("owner-email").focus();
+  }
+});
+
+$("owner-login-cancel").addEventListener("click", () => {
+  $("owner-login").hidden = true;
+});
+
+$("owner-login").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const submit = $("owner-login-submit");
+  const message = $("owner-login-message");
+
+  submit.disabled = true;
+  message.textContent = "Signing in…";
+
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: $("owner-email").value.trim(),
+      password: $("owner-password").value
+    });
+
+    if (error) throw error;
+
+    if (data.user?.id !== OWNER_ID) {
+      await supabase.auth.signOut();
+      throw new Error("This account does not have owner access.");
+    }
+
+    $("owner-password").value = "";
+    $("owner-login").hidden = true;
+    message.textContent = "Signed in.";
+
+    setOwnerInterface(data.user);
+    await migrateThisDeviceContent();
+
+  } catch (error) {
+    message.textContent = error.message || "Sign-in failed. Check your email and password.";
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+$("owner-signout").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    alert("Could not sign out. Please try again.");
+  } else {
+    setOwnerInterface(null);
+  }
+});
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  setOwnerInterface(session?.user || null);
+});
 
 function saveDiscovery(id) {
   if (!discovered.includes(id)) {
     discovered.push(id);
     localStorage.setItem("archive-discovered", JSON.stringify(discovered));
   }
+
   updateProgress();
 }
 
 function updateProgress() {
-  const total = places.length;
   const count = places.filter(place => discovered.includes(place.id)).length;
-  const percentage = total ? (count / total) * 100 : 0;
+  const percentage = places.length ? count / places.length * 100 : 0;
 
-  document.getElementById("discovery-count").textContent =
-    `${count} / ${total} places discovered`;
+  $("discovery-count").textContent = `${count} / ${places.length} places discovered`;
+  $("progress-fill").style.width = `${percentage}%`;
 
-  document.getElementById("progress-fill").style.width = `${percentage}%`;
-
-  document.getElementById("game-status").textContent =
-    count === total ? "ALL PLACES DISCOVERED ✦" :
+  $("game-status").textContent =
+    count === places.length ? "ALL PLACES DISCOVERED ✦" :
     count === 0 ? "THE JOURNEY BEGINS" :
     count < 5 ? "JUST GETTING STARTED" :
     count < 10 ? "COLLECTING MEMORIES" :
@@ -188,11 +179,7 @@ function makePin(place) {
 
   return L.divIcon({
     className: "",
-    html: `
-      <div class="memory-pin ${isDiscovered ? "discovered" : ""}" data-id="${place.id}">
-        <div class="pin-head"><span>✦</span></div>
-      </div>
-    `,
+    html: `<div class="memory-pin ${isDiscovered ? "discovered" : ""}" data-id="${place.id}"><div class="pin-head"><span>✦</span></div></div>`,
     iconSize: [34, 42],
     iconAnchor: [17, 42]
   });
@@ -228,13 +215,13 @@ function travelTo(place, marker) {
   });
 
   const pinElement = marker.getElement()?.querySelector(".memory-pin");
+
   if (pinElement) pinElement.classList.add("selected");
 
   const start = map.getCenter();
   const end = L.latLng(place.lat, place.lng);
 
-  // Draw the animated route.
-  const route = L.polyline([start, end], {
+  L.polyline([start, end], {
     color: "#642333",
     weight: 3,
     opacity: .85,
@@ -242,7 +229,6 @@ function travelTo(place, marker) {
     className: "travel-route"
   }).addTo(routeLayer);
 
-  // The little travelling star.
   const traveller = L.marker(start, {
     interactive: false,
     icon: L.divIcon({
@@ -260,10 +246,10 @@ function travelTo(place, marker) {
     const raw = Math.min((now - startTime) / duration, 1);
     const eased = 1 - Math.pow(1 - raw, 3);
 
-    const lat = start.lat + (end.lat - start.lat) * eased;
-    const lng = start.lng + (end.lng - start.lng) * eased;
-
-    traveller.setLatLng([lat, lng]);
+    traveller.setLatLng([
+      start.lat + (end.lat - start.lat) * eased,
+      start.lng + (end.lng - start.lng) * eased
+    ]);
 
     if (raw < 1) {
       travelAnimation = requestAnimationFrame(animate);
@@ -273,9 +259,7 @@ function travelTo(place, marker) {
         easeLinearity: .25
       });
 
-      setTimeout(() => {
-        routeLayer.clearLayers();
-      }, 1800);
+      setTimeout(() => routeLayer.clearLayers(), 1800);
     }
   }
 
@@ -286,111 +270,91 @@ function travelTo(place, marker) {
 }
 
 function showPlace(place) {
-  document.getElementById("empty-state").hidden = true;
-  document.getElementById("place-content").hidden = false;
+  $("empty-state").hidden = true;
+  $("place-content").hidden = false;
 
-  document.getElementById("place-region").textContent =
+  $("place-region").textContent =
     place.region === "North" ? "NORTHERN AREAS" : place.region.toUpperCase();
 
-  document.getElementById("place-title").textContent = place.name;
-  document.getElementById("place-description").textContent = place.description;
-  document.getElementById("place-number").textContent =
+  $("place-title").textContent = place.name;
+  $("place-description").textContent = place.description;
+
+  $("place-number").textContent =
     `✳ ${String(places.indexOf(place) + 1).padStart(2, "0")}`;
 
-  document.getElementById("place-note").value =
-    savedNotes[place.id] ?? place.note ?? "";
+  $("discovery-stamp").textContent = "✦ PLACE DISCOVERED";
+  $("save-message").textContent = "";
+  $("place-note").value = "";
+  $("public-note").textContent = "Loading note…";
 
-  document.getElementById("discovery-stamp").textContent =
-    "✦ PLACE DISCOVERED";
-
-  document.getElementById("save-message").textContent = "";
-
+  loadPlaceNote(place);
   renderPhotos(place);
 }
 
-function renderPhotos(place) {
-  const grid = document.getElementById("photo-grid");
-  grid.innerHTML = "";
+async function loadPlaceNote(place) {
+  try {
+    const { data, error } = await supabase
+      .from("map_place_notes")
+      .select("note")
+      .eq("place_id", place.id)
+      .maybeSingle();
 
-  const photos = savedPhotos[place.id] || [];
+    if (error) throw error;
 
-  if (photos.length === 0) {
-    grid.innerHTML = `
-      <div class="photo-slot"><div class="photo-placeholder">PHOTO 01</div></div>
-      <div class="photo-slot"><div class="photo-placeholder">PHOTO 02</div></div>
-    `;
-    return;
+    if (!activePlace || activePlace.id !== place.id) return;
+
+    const note = data?.note || "";
+
+    $("public-note").textContent = note || "No note added yet.";
+
+    if (currentUser) {
+      $("place-note").value = note;
+    }
+
+  } catch (error) {
+    console.error("Could not load this place note:", error);
+    $("public-note").textContent = "This note couldn't be loaded right now.";
   }
-
-  photos.forEach((photo, index) => {
-    const slot = document.createElement("div");
-    slot.className = "photo-slot";
-
-    const image = document.createElement("img");
-    image.src = photo;
-    image.alt = `${place.name} memory ${index + 1}`;
-
-    slot.appendChild(image);
-    grid.appendChild(slot);
-  });
 }
 
-document.getElementById("save-note").addEventListener("click", () => {
-  if (!activePlace) return;
-
-  savedNotes[activePlace.id] =
-    document.getElementById("place-note").value;
-
-  localStorage.setItem("archive-place-notes", JSON.stringify(savedNotes));
-
-  document.getElementById("save-message").textContent = "Saved on this device ✦";
-});
-
-document.getElementById("photo-input").addEventListener("change", async event => {
-  if (!activePlace) return;
-
-  const files = Array.from(event.target.files || []);
-  const existing = savedPhotos[activePlace.id] || [];
-
-  for (const file of files) {
-    if (!file.type.startsWith("image/")) continue;
-    if (existing.length >= 8) break;
-
-    const compressed = await compressImage(file);
-    existing.push(compressed);
-  }
-
-  savedPhotos[activePlace.id] = existing;
-
-  try {
-    localStorage.setItem("archive-place-photos", JSON.stringify(savedPhotos));
-    renderPhotos(activePlace);
-  } catch (error) {
-    alert("These photos are too large to save in this browser. Try adding fewer or smaller images.");
-  }
-
-  event.target.value = "";
-});
-
 function compressImage(file) {
-  return new Promise(resolve => {
+  return new Promise((resolve, reject) => {
     const reader = new FileReader();
+
+    reader.onerror = () => reject(new Error("Could not read one of the selected images."));
 
     reader.onload = event => {
       const image = new Image();
 
+      image.onerror = () => reject(new Error("One of the selected files was not a readable image."));
+
       image.onload = () => {
         const canvas = document.createElement("canvas");
-        const maxWidth = 1100;
-        const scale = Math.min(1, maxWidth / image.width);
+        const maxDimension = 1800;
 
-        canvas.width = image.width * scale;
-        canvas.height = image.height * scale;
+        const scale = Math.min(
+          1,
+          maxDimension / Math.max(image.width, image.height)
+        );
 
-        const context = canvas.getContext("2d");
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        canvas.width = Math.round(image.width * scale);
+        canvas.height = Math.round(image.height * scale);
 
-        resolve(canvas.toDataURL("image/jpeg", .78));
+        canvas.getContext("2d").drawImage(
+          image,
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+        canvas.toBlob(
+          blob => blob
+            ? resolve(blob)
+            : reject(new Error("Could not prepare one of the images.")),
+          "image/jpeg",
+          .84
+        );
       };
 
       image.src = event.target.result;
@@ -400,13 +364,412 @@ function compressImage(file) {
   });
 }
 
-document.getElementById("back-to-map").addEventListener("click", () => {
-  document.getElementById("place-content").hidden = true;
-  document.getElementById("empty-state").hidden = false;
+async function getPhotosForPlace(placeId) {
+  const { data, error } = await supabase
+    .from("map_photos")
+    .select("id, place_id, storage_path, caption, sort_order, created_at")
+    .eq("place_id", placeId)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) throw error;
+
+  return (data || []).map(photo => {
+    const { data: publicData } = supabase.storage
+      .from(BUCKET)
+      .getPublicUrl(photo.storage_path);
+
+    return {
+      ...photo,
+      publicUrl: publicData.publicUrl
+    };
+  });
+}
+
+async function renderPhotos(place) {
+  const grid = $("photo-grid");
+
+  grid.innerHTML = '<p class="photo-loading">Opening the photo album…</p>';
+
+  try {
+    const photos = await getPhotosForPlace(place.id);
+
+    if (!activePlace || activePlace.id !== place.id) return;
+
+    grid.innerHTML = "";
+
+    if (!photos.length) {
+      grid.innerHTML = `
+        <div class="photo-slot">
+          <div class="photo-placeholder">YOUR FIRST PHOTO</div>
+        </div>
+        <div class="photo-slot">
+          <div class="photo-placeholder">A MEMORY GOES HERE</div>
+        </div>
+      `;
+      return;
+    }
+
+    photos.forEach((photo, index) => {
+      const slot = document.createElement("figure");
+      slot.className = "photo-slot";
+
+      const image = document.createElement("img");
+      image.src = photo.publicUrl;
+      image.alt = photo.caption || `${place.name} memory ${index + 1}`;
+      image.loading = "lazy";
+
+      slot.appendChild(image);
+
+      if (currentUser) {
+        const removeButton = document.createElement("button");
+
+        removeButton.className = "photo-remove";
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label", `Remove photo ${index + 1}`);
+
+        removeButton.addEventListener("click", () => removePhoto(photo));
+
+        slot.appendChild(removeButton);
+
+        const captionInput = document.createElement("input");
+
+        captionInput.className = "photo-caption-edit";
+        captionInput.type = "text";
+        captionInput.maxLength = 180;
+        captionInput.placeholder = "Add a caption…";
+        captionInput.value = photo.caption || "";
+        captionInput.setAttribute("aria-label", `Caption for photo ${index + 1}`);
+
+        const captionSave = document.createElement("button");
+
+        captionSave.className = "caption-save";
+        captionSave.type = "button";
+        captionSave.textContent = "SAVE CAPTION";
+
+        captionSave.addEventListener("click", async () => {
+          captionSave.disabled = true;
+
+          try {
+            const { error } = await supabase
+              .from("map_photos")
+              .update({ caption: captionInput.value.trim() })
+              .eq("id", photo.id);
+
+            if (error) throw error;
+
+            photo.caption = captionInput.value.trim();
+            image.alt = photo.caption || `${place.name} memory ${index + 1}`;
+            captionSave.textContent = "SAVED ✓";
+
+          } catch (error) {
+            console.error(error);
+            alert("The caption couldn't be saved. Please try again.");
+          } finally {
+            captionSave.disabled = false;
+          }
+        });
+
+        slot.append(captionInput, captionSave);
+
+      } else if (photo.caption) {
+        const caption = document.createElement("figcaption");
+
+        caption.className = "photo-caption";
+        caption.textContent = photo.caption;
+
+        slot.appendChild(caption);
+      }
+
+      grid.appendChild(slot);
+    });
+
+  } catch (error) {
+    console.error("Could not load photos:", error);
+    grid.innerHTML = '<p class="photo-loading">Photos could not be opened right now. Please refresh and try again.</p>';
+  }
+}
+
+async function uploadPhotos(placeId, files) {
+  for (const file of files) {
+    const blob = await compressImage(file);
+    const filePath = `${placeId}/${crypto.randomUUID()}.jpg`;
+
+    const { error: uploadError } = await supabase.storage
+      .from(BUCKET)
+      .upload(filePath, blob, {
+        contentType: "image/jpeg",
+        upsert: false,
+        cacheControl: "3600"
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { error: rowError } = await supabase
+      .from("map_photos")
+      .insert({
+        place_id: placeId,
+        storage_path: filePath,
+        caption: "",
+        sort_order: Date.now()
+      });
+
+    if (rowError) {
+      await supabase.storage.from(BUCKET).remove([filePath]);
+      throw rowError;
+    }
+  }
+}
+
+async function removePhoto(photo) {
+  if (!confirm("Remove this photo from this location?")) return;
+
+  try {
+    const { error: storageError } = await supabase.storage
+      .from(BUCKET)
+      .remove([photo.storage_path]);
+
+    if (storageError) throw storageError;
+
+    const { error: rowError } = await supabase
+      .from("map_photos")
+      .delete()
+      .eq("id", photo.id);
+
+    if (rowError) throw rowError;
+
+    if (activePlace) renderPhotos(activePlace);
+
+  } catch (error) {
+    console.error(error);
+    alert("This photo couldn't be removed. Please try again.");
+  }
+}
+
+$("save-note").addEventListener("click", async () => {
+  if (!activePlace || !currentUser) return;
+
+  const button = $("save-note");
+
+  button.disabled = true;
+  $("save-message").textContent = "Saving online…";
+
+  try {
+    const note = $("place-note").value;
+
+    const { error } = await supabase
+      .from("map_place_notes")
+      .upsert({
+        place_id: activePlace.id,
+        note,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: "place_id"
+      });
+
+    if (error) throw error;
+
+    $("public-note").textContent = note.trim() || "No note added yet.";
+    $("save-message").textContent = "Saved online ✦";
+
+  } catch (error) {
+    console.error(error);
+    $("save-message").textContent = "Couldn't save. Please try again.";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("photo-input").addEventListener("change", async event => {
+  if (!activePlace || !currentUser) return;
+
+  const placeAtUpload = activePlace;
+
+  const files = Array.from(event.target.files || [])
+    .filter(file => file.type.startsWith("image/"));
+
+  if (!files.length) return;
+
+  const uploadLabel = document.querySelector(".photo-upload span");
+  const originalLabel = uploadLabel.textContent;
+
+  uploadLabel.textContent = "ADDING PHOTOS…";
+
+  try {
+    await uploadPhotos(placeAtUpload.id, files);
+
+    if (activePlace?.id === placeAtUpload.id) {
+      await renderPhotos(placeAtUpload);
+    }
+
+  } catch (error) {
+    console.error(error);
+    alert(`The photos couldn't be uploaded. ${error.message || "Please try again."}`);
+  } finally {
+    uploadLabel.textContent = originalLabel;
+    event.target.value = "";
+  }
+});
+
+// Import older notes and photos from this browser after owner sign-in.
+function openLegacyPhotoDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("little-archive-map-photos", 1);
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function migrateThisDeviceContent() {
+  if (!currentUser || localStorage.getItem("archive-supabase-device-migrated-v1") === "yes") {
+    return;
+  }
+
+  try {
+    const localNotes = JSON.parse(
+      localStorage.getItem("archive-place-notes") || "{}"
+    );
+
+    for (const [placeId, note] of Object.entries(localNotes)) {
+      const { data: existing, error: readError } = await supabase
+        .from("map_place_notes")
+        .select("place_id")
+        .eq("place_id", placeId)
+        .maybeSingle();
+
+      if (readError) throw readError;
+
+      if (!existing && typeof note === "string" && note.trim()) {
+        const { error } = await supabase
+          .from("map_place_notes")
+          .insert({ place_id: placeId, note });
+
+        if (error) throw error;
+      }
+    }
+
+    const database = await openLegacyPhotoDatabase();
+
+    const legacyPhotos = database
+      ? await new Promise((resolve, reject) => {
+          const transaction = database.transaction("photos", "readonly");
+          const request = transaction.objectStore("photos").getAll();
+
+          request.onsuccess = () => resolve(request.result || []);
+          request.onerror = () => reject(request.error);
+        })
+      : [];
+
+    for (const photo of legacyPhotos) {
+      if (!photo.blob || !photo.placeId) continue;
+
+      const path = `${photo.placeId}/${crypto.randomUUID()}.jpg`;
+
+      const blob = photo.blob.type === "image/jpeg"
+        ? photo.blob
+        : await new Promise(resolve => {
+            const img = new Image();
+            const url = URL.createObjectURL(photo.blob);
+
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              const scale = Math.min(1, 1800 / Math.max(img.width, img.height));
+
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+
+              canvas.getContext("2d").drawImage(
+                img,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+              );
+
+              canvas.toBlob(result => {
+                URL.revokeObjectURL(url);
+                resolve(result);
+              }, "image/jpeg", .84);
+            };
+
+            img.onerror = () => {
+              URL.revokeObjectURL(url);
+              resolve(photo.blob);
+            };
+
+            img.src = url;
+          });
+
+      const { error: uploadError } = await supabase.storage
+        .from(BUCKET)
+        .upload(path, blob, {
+          contentType: blob.type || "image/jpeg",
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { error: insertError } = await supabase
+        .from("map_photos")
+        .insert({
+          place_id: photo.placeId,
+          storage_path: path,
+          caption: "",
+          sort_order: photo.createdAt || Date.now()
+        });
+
+      if (insertError) throw insertError;
+    }
+
+    localStorage.setItem("archive-supabase-device-migrated-v1", "yes");
+
+    if (activePlace) {
+      await loadPlaceNote(activePlace);
+      await renderPhotos(activePlace);
+    }
+
+    if (legacyPhotos.length || Object.keys(localNotes).length) {
+      alert("Your older map notes and photos from this browser have been copied online. The originals are still kept on this device.");
+    }
+
+  } catch (error) {
+    console.error("Local archive migration did not finish:", error);
+    alert("Some older notes or photos could not be copied online yet. They are still saved on this device; you can try signing in again later.");
+  }
+}
+
+const memoryPanel = $("memory-panel");
+
+function expandJournal() {
+  memoryPanel.classList.add("expanded");
+  document.body.classList.add("journal-open");
+  $("close-panel").focus();
+}
+
+function closeJournal() {
+  memoryPanel.classList.remove("expanded");
+  document.body.classList.remove("journal-open");
+}
+
+$("expand-panel").addEventListener("click", expandJournal);
+$("close-panel").addEventListener("click", closeJournal);
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && memoryPanel.classList.contains("expanded")) {
+    closeJournal();
+  }
+});
+
+$("back-to-map").addEventListener("click", () => {
+  closeJournal();
+
+  $("place-content").hidden = true;
+  $("empty-state").hidden = false;
 
   if (activeMarker) {
-    const pinElement = activeMarker.getElement()?.querySelector(".memory-pin");
-    if (pinElement) pinElement.classList.remove("selected");
+    activeMarker.getElement()?.querySelector(".memory-pin")?.classList.remove("selected");
   }
 
   activePlace = null;
@@ -415,33 +778,51 @@ document.getElementById("back-to-map").addEventListener("click", () => {
 
 document.querySelectorAll(".filter-button").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".filter-button").forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
+    document.querySelectorAll(".filter-button").forEach(item => {
+      item.classList.remove("active");
+    });
 
+    button.classList.add("active");
     currentFilter = button.dataset.filter;
+
     createMarkers();
 
     if (currentFilter === "all") {
       map.flyTo([34.2, 73.7], 6, { duration: 1.2 });
     } else {
-      const visible = places.filter(p => currentFilter === "all" || p.region === currentFilter);
+      const visible = places.filter(place => place.region === currentFilter);
 
       if (visible.length) {
-        const bounds = L.latLngBounds(visible.map(p => [p.lat, p.lng]));
-        map.flyToBounds(bounds, { padding: [55, 55], duration: 1.2, maxZoom: 10 });
+        map.flyToBounds(
+          L.latLngBounds(visible.map(place => [place.lat, place.lng])),
+          {
+            padding: [55, 55],
+            duration: 1.2,
+            maxZoom: 10
+          }
+        );
       }
     }
   });
 });
 
-document.getElementById("reset-map").addEventListener("click", () => {
-  document.querySelectorAll(".filter-button").forEach(b => b.classList.remove("active"));
+$("reset-map").addEventListener("click", () => {
+  document.querySelectorAll(".filter-button").forEach(button => {
+    button.classList.remove("active");
+  });
+
   document.querySelector('[data-filter="all"]').classList.add("active");
 
   currentFilter = "all";
   createMarkers();
+
   map.flyTo([34.2, 73.7], 6, { duration: 1.4 });
 });
 
-createMarkers();
-updateProgress();
+async function initialiseMap() {
+  createMarkers();
+  updateProgress();
+  await refreshSession();
+}
+
+initialiseMap();
