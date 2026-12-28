@@ -1,6 +1,4 @@
 
-/* OUR MAP — navy archive / neutral cartography */
-
 :root {
   --map-ink: #202a2a;
   --map-muted: #7c8179;
@@ -235,6 +233,26 @@
   width: 100%;
   background: #eaf0ed;
   z-index: 1;
+}
+
+.map-loading-message {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #65716c;
+  font: 11px "DM Mono", monospace;
+}
+
+.map-load-error {
+  display: flex;
+  min-height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #642333;
+  font: 12px "DM Mono", monospace;
+  text-align: center;
 }
 
 .map-compass {
@@ -535,8 +553,6 @@
   background: #eee5e0;
 }
 
-/* Full-screen journal mode */
-
 .memory-panel.expanded {
   position: fixed;
   inset: 3vh 3vw;
@@ -551,7 +567,7 @@
 
 .memory-panel.expanded .panel-topline {
   position: sticky;
-  top: calc(clamp(22px, 4vw, 52px) * -1);
+  top: -30px;
   z-index: 5;
   background: var(--map-ivory);
   padding-top: 8px;
@@ -638,7 +654,7 @@ body.journal-open {
   text-decoration: none;
 }
 
-/* Custom map pins */
+/* MAP PINS */
 
 .memory-pin {
   width: 34px;
@@ -686,8 +702,6 @@ body.journal-open {
   }
 }
 
-/* Animated travelling marker */
-
 .traveller-icon {
   color: #642333;
   font-size: 25px;
@@ -696,12 +710,8 @@ body.journal-open {
 }
 
 @keyframes traveller-glow {
-  from {
-    transform: scale(.8) rotate(0);
-  }
-  to {
-    transform: scale(1.2) rotate(25deg);
-  }
+  from { transform: scale(.8) rotate(0); }
+  to { transform: scale(1.2) rotate(25deg); }
 }
 
 .travel-route {
@@ -710,16 +720,14 @@ body.journal-open {
 }
 
 @keyframes route-dash {
-  to {
-    stroke-dashoffset: -36;
-  }
+  to { stroke-dashoffset: -36; }
 }
 
 .leaflet-container {
   font-family: "DM Sans", sans-serif;
 }
 
-/* Owner controls and shared photo captions */
+/* OWNER LOGIN */
 
 .owner-bar {
   display: flex;
@@ -795,6 +803,8 @@ body.journal-open {
   cursor: wait;
 }
 
+/* PHOTO CAPTIONS */
+
 .photo-caption {
   padding: 8px 9px 10px;
   color: #5c514b;
@@ -833,7 +843,7 @@ body.journal-open {
   min-height: 24px;
 }
 
-/* Responsive layout */
+/* RESPONSIVE */
 
 @media (max-width: 900px) {
   .explorer-layout {
