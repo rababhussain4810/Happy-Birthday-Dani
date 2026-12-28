@@ -134,11 +134,15 @@ let activeMarker = null;
 let currentFilter = "all";
 let currentUser = null;
 let travelAnimation = null;
+let travelTimeout = null;
 
 let discovered = [];
 
 try {
-  discovered = JSON.parse(localStorage.getItem("archive-discovered") || "[]");
+  discovered = JSON.parse(
+    localStorage.getItem("archive-discovered") || "[]"
+  );
+
   if (!Array.isArray(discovered)) discovered = [];
 } catch {
   discovered = [];
@@ -149,33 +153,62 @@ try {
 ========================================= */
 
 function initialiseMap() {
-  if (!window.L) {
-    $("memory-map").innerHTML =
-      '<div class="map-load-error">The map could not load. Please refresh the page.</div>';
+  const mapContainer = $("memory-map");
+
+  if (!mapContainer) {
+    console.error("The map container #memory-map was not found.");
     return;
   }
 
-  map = L.map("memory-map", {
-    zoomControl: true,
-    scrollWheelZoom: true
-  }).setView([34.2, 73.7], 6);
+  if (!window.L) {
+    mapContainer.innerHTML =
+      '<div class="map-load-error">The map library could not load. Please refresh the page.</div>';
 
-  L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-    {
-      subdomains: "abcd",
-      maxZoom: 20,
-      attribution: "© OpenStreetMap contributors © CARTO"
-    }
-  ).addTo(map);
+    console.error("Leaflet did not load.");
+    return;
+  }
 
-  markerLayer = L.layerGroup().addTo(map);
-  routeLayer = L.layerGroup().addTo(map);
+  if (map) {
+    map.remove();
+    map = null;
+  }
 
-  createMarkers();
-  updateProgress();
+  mapContainer.innerHTML = "";
 
-  setTimeout(() => map.invalidateSize(), 250);
+  try {
+    map = L.map(mapContainer, {
+      zoomControl: true,
+      scrollWheelZoom: true
+    }).setView([34.2, 73.7], 6);
+
+    L.tileLayer(
+      "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+      {
+        subdomains: "abcd",
+        maxZoom: 20,
+        attribution: "© OpenStreetMap contributors © CARTO"
+      }
+    ).addTo(map);
+
+    markerLayer = L.layerGroup().addTo(map);
+    routeLayer = L.layerGroup().addTo(map);
+
+    createMarkers();
+    updateProgress();
+
+    requestAnimationFrame(() => {
+      map.invalidateSize(true);
+      setTimeout(() => {
+        if (map) map.invalidateSize(true);
+      }, 500);
+    });
+
+  } catch (error) {
+    console.error("Map initialisation failed:", error);
+
+    mapContainer.innerHTML =
+      '<div class="map-load-error">The map could not be opened. Please refresh the page.</div>';
+  }
 }
 
 /* =========================================
@@ -207,7 +240,8 @@ function setOwnerInterface(user) {
 async function refreshSession() {
   if (!supabase) {
     setOwnerInterface(null);
-    $("owner-status").textContent = "VIEWING MODE · ONLINE EDITING NOT CONNECTED";
+    $("owner-status").textContent =
+      "VIEWING MODE · ONLINE EDITING NOT CONNECTED";
     return;
   }
 
@@ -217,6 +251,7 @@ async function refreshSession() {
     if (error) throw error;
 
     setOwnerInterface(data.session?.user || null);
+
   } catch (error) {
     console.error("Session check failed:", error);
     setOwnerInterface(null);
@@ -227,6 +262,7 @@ $("owner-access").addEventListener("click", () => {
   if (!supabase) {
     $("owner-login-message").textContent =
       "The online connection is unavailable. Please try again later.";
+
     $("owner-login").hidden = false;
     return;
   }
@@ -246,7 +282,8 @@ $("owner-login").addEventListener("submit", async event => {
   event.preventDefault();
 
   if (!supabase) {
-    $("owner-login-message").textContent = "Supabase is not connected.";
+    $("owner-login-message").textContent =
+      "Supabase is not connected.";
     return;
   }
 
@@ -275,6 +312,7 @@ $("owner-login").addEventListener("submit", async event => {
   } catch (error) {
     message.textContent =
       error.message || "Sign-in failed. Check your email and password.";
+
   } finally {
     submit.disabled = false;
   }
@@ -361,7 +399,7 @@ function makePin(place) {
 }
 
 function createMarkers() {
-  if (!markerLayer) return;
+  if (!map || !markerLayer) return;
 
   markerLayer.clearLayers();
 
@@ -389,11 +427,19 @@ function createMarkers() {
 ========================================= */
 
 function travelTo(place, marker) {
+  if (!map || !routeLayer) return;
+
   activePlace = place;
   activeMarker = marker;
 
   if (travelAnimation) {
     cancelAnimationFrame(travelAnimation);
+    travelAnimation = null;
+  }
+
+  if (travelTimeout) {
+    clearTimeout(travelTimeout);
+    travelTimeout = null;
   }
 
   routeLayer.clearLayers();
@@ -404,7 +450,9 @@ function travelTo(place, marker) {
 
   const pinElement = marker.getElement()?.querySelector(".memory-pin");
 
-  if (pinElement) pinElement.classList.add("selected");
+  if (pinElement) {
+    pinElement.classList.add("selected");
+  }
 
   const start = map.getCenter();
   const end = L.latLng(place.lat, place.lng);
@@ -442,12 +490,17 @@ function travelTo(place, marker) {
     if (raw < 1) {
       travelAnimation = requestAnimationFrame(animate);
     } else {
+      travelAnimation = null;
+
       map.flyTo(end, place.region === "North" ? 10 : 13, {
         duration: 1.4,
         easeLinearity: 0.25
       });
 
-      setTimeout(() => routeLayer.clearLayers(), 1800);
+      travelTimeout = setTimeout(() => {
+        if (routeLayer) routeLayer.clearLayers();
+        travelTimeout = null;
+      }, 1800);
     }
   }
 
@@ -486,7 +539,8 @@ function showPlace(place) {
 
 async function loadPlaceNote(place) {
   if (!supabase) {
-    $("public-note").textContent = "Online notes are not connected yet.";
+    $("public-note").textContent =
+      "Online notes are not connected yet.";
     return;
   }
 
@@ -503,7 +557,8 @@ async function loadPlaceNote(place) {
 
     const note = data?.note || "";
 
-    $("public-note").textContent = note || "No note added yet.";
+    $("public-note").textContent =
+      note || "No note added yet.";
 
     if (currentUser) {
       $("place-note").value = note;
@@ -511,6 +566,7 @@ async function loadPlaceNote(place) {
 
   } catch (error) {
     console.error("Could not load note:", error);
+
     $("public-note").textContent =
       "This note couldn't be loaded right now.";
   }
@@ -524,14 +580,16 @@ function compressImage(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
 
-    reader.onerror = () =>
+    reader.onerror = () => {
       reject(new Error("Could not read this image."));
+    };
 
     reader.onload = event => {
       const image = new Image();
 
-      image.onerror = () =>
+      image.onerror = () => {
         reject(new Error("This file is not a readable image."));
+      };
 
       image.onload = () => {
         const canvas = document.createElement("canvas");
@@ -682,6 +740,7 @@ async function renderPhotos(place) {
           } catch (error) {
             console.error(error);
             alert("The caption couldn't be saved. Please try again.");
+
           } finally {
             captionSave.disabled = false;
           }
@@ -701,6 +760,7 @@ async function renderPhotos(place) {
 
   } catch (error) {
     console.error("Could not load photos:", error);
+
     grid.innerHTML =
       '<p class="photo-loading">Photos could not be opened right now. Please try again later.</p>';
   }
@@ -754,7 +814,9 @@ async function removePhoto(photo) {
 
     if (rowError) throw rowError;
 
-    if (activePlace) renderPhotos(activePlace);
+    if (activePlace) {
+      renderPhotos(activePlace);
+    }
 
   } catch (error) {
     console.error(error);
@@ -796,8 +858,10 @@ $("save-note").addEventListener("click", async () => {
 
   } catch (error) {
     console.error(error);
+
     $("save-message").textContent =
       "Couldn't save. Please try again.";
+
   } finally {
     button.disabled = false;
   }
@@ -831,9 +895,11 @@ $("photo-input").addEventListener("change", async event => {
 
   } catch (error) {
     console.error(error);
+
     alert(
       `The photos couldn't be uploaded. ${error.message || "Please try again."}`
     );
+
   } finally {
     uploadLabel.textContent = originalLabel;
     event.target.value = "";
@@ -1008,6 +1074,8 @@ $("back-to-map").addEventListener("click", () => {
 
 document.querySelectorAll(".filter-button").forEach(button => {
   button.addEventListener("click", () => {
+    if (!map) return;
+
     document.querySelectorAll(".filter-button").forEach(item => {
       item.classList.remove("active");
     });
@@ -1019,6 +1087,7 @@ document.querySelectorAll(".filter-button").forEach(button => {
 
     if (currentFilter === "all") {
       map.flyTo([34.2, 73.7], 6, { duration: 1.2 });
+
     } else {
       const visible = places.filter(place =>
         place.region === currentFilter
@@ -1041,6 +1110,8 @@ document.querySelectorAll(".filter-button").forEach(button => {
 });
 
 $("reset-map").addEventListener("click", () => {
+  if (!map) return;
+
   document.querySelectorAll(".filter-button").forEach(button => {
     button.classList.remove("active");
   });
