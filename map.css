@@ -308,8 +308,12 @@
   border: 1px solid var(--map-burgundy);
 }
 
+/* PHOTO PANEL */
+
 .memory-panel {
-  min-height: 710px;
+  height: 710px;
+  min-height: 0;
+  overflow: hidden;
   background: var(--map-ivory);
   color: var(--map-ink);
   border: 1px solid #e1d9ca;
@@ -432,6 +436,11 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 9px;
+
+  /* Keep the normal album within the map panel. */
+  max-height: 390px;
+  overflow: hidden;
+  align-content: start;
 }
 
 .photo-slot {
@@ -553,6 +562,8 @@
   background: #eee5e0;
 }
 
+/* EXPANDED PHOTO ALBUM */
+
 .memory-panel.expanded {
   position: fixed;
   inset: 3vh 3vw;
@@ -561,6 +572,7 @@
   height: 94vh;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: clamp(22px, 4vw, 52px);
   box-shadow: 0 0 0 100vmax #050a15d9, 0 25px 80px #0008;
 }
@@ -597,6 +609,8 @@
 }
 
 .memory-panel.expanded .photo-grid {
+  max-height: none;
+  overflow: visible;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 16px;
 }
@@ -851,7 +865,14 @@ body.journal-open {
   }
 
   .memory-panel {
-    min-height: auto;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .photo-grid {
+    max-height: none;
+    overflow: visible;
   }
 
   #memory-map {
