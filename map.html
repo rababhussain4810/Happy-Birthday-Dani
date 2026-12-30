@@ -49,7 +49,6 @@
 
   <section class="owner-bar">
     <span id="owner-status">THE MEMORIES ARE OPEN TO EVERYONE</span>
-
     <button id="owner-access" type="button">OWNER SIGN IN ↗</button>
 
     <form id="owner-login" hidden>
@@ -57,12 +56,10 @@
         Email
         <input id="owner-email" type="email" autocomplete="username" required>
       </label>
-
       <label>
         Password
         <input id="owner-password" type="password" autocomplete="current-password" required>
       </label>
-
       <button type="submit" id="owner-login-submit">SIGN IN</button>
       <button type="button" id="owner-login-cancel">CANCEL</button>
       <p id="owner-login-message" role="status"></p>
@@ -79,7 +76,6 @@
       <button class="filter-button" data-filter="North">Northern areas</button>
       <button class="filter-button" data-filter="Other">Other</button>
     </div>
-
     <button class="reset-map" id="reset-map">↗ VIEW WHOLE MAP</button>
   </section>
 
@@ -109,7 +105,6 @@
         <span>FIELD NOTES</span>
         <div class="panel-actions">
           <span id="place-number">✳ 00</span>
-          <button class="expand-panel" id="expand-panel" type="button">OPEN FULLY ↗</button>
           <button class="close-panel" id="close-panel" type="button" aria-label="Close journal">×</button>
         </div>
       </div>
@@ -136,6 +131,10 @@
         </div>
 
         <div class="photo-grid" id="photo-grid"></div>
+
+        <button class="expand-panel album-open-button" id="expand-panel" type="button">
+          OPEN ALBUM ↗
+        </button>
 
         <label class="photo-upload owner-only" id="photo-upload" hidden>
           <span>＋ ADD PHOTOS</span>
@@ -180,7 +179,6 @@
   <span>MADE OF PLACES, PLANS & MEMORIES</span>
 </footer>
 
-<!-- Load the libraries before our own JavaScript. -->
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
