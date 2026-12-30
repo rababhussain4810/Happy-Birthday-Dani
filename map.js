@@ -1,4 +1,4 @@
-
+(function () {
 /* =========================================
    OUR MAP — A LITTLE ARCHIVE
 ========================================= */
@@ -1132,3 +1132,4 @@ $("reset-map").addEventListener("click", () => {
 
 initialiseMap();
 refreshSession();
+})();
