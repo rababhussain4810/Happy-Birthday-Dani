@@ -786,7 +786,7 @@ async function uploadPhotos(placeId, files) {
         place_id: placeId,
         storage_path: filePath,
         caption: "",
-        sort_order: Date.now()
+        sort_order: Math.floor(Date.now() / 1000)
       });
 
     if (rowError) {
@@ -991,7 +991,11 @@ async function migrateThisDeviceContent() {
           place_id: photo.placeId,
           storage_path: path,
           caption: "",
-          sort_order: photo.createdAt || Date.now()
+          sort_order: Math.floor(
+  Number(photo.createdAt || Date.now()) > 1000000000000
+    ? Number(photo.createdAt || Date.now()) / 1000
+    : Number(photo.createdAt || Date.now())
+)
         });
 
       if (insertError) throw insertError;
